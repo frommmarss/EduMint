@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617; /* slate-950 */
+  --foreground: #f8fafc; /* slate-50 */
+  --primary: #6366f1; /* indigo-500 */
+  --primary-hover: #4f46e5; /* indigo-600 */
+  --success: #10b981; /* emerald-500 */
+  --error: #ef4444; /* red-500 */
+  --surface: #0f172a; /* slate-900 */
+  --surface-hover: #1e293b; /* slate-800 */
+  --border: #334155; /* slate-700 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Layout
+   ────────────────────────────────────────────────────────── */
+
+.site-header {
+  @apply border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50;
+}
+
+.site-header__container {
+  @apply max-w-5xl mx-auto px-4 h-16 flex items-center justify-between;
+}
+
+.site-header__logo {
+  @apply flex items-center gap-2 text-xl font-bold tracking-tight text-white;
+}
+
+.site-header__logo-icon {
+  @apply text-2xl;
+}
+
+.site-main {
+  @apply flex-1 flex flex-col items-center py-12 px-4;
+}
+
+.site-main__container {
+  @apply w-full max-w-2xl;
+}
+
+.site-footer {
+  @apply border-t border-slate-800 py-6 text-center text-sm text-slate-500;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Buttons
+   ────────────────────────────────────────────────────────── */
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn--primary {
+  @apply bg-indigo-500 text-white hover:bg-indigo-600 focus:ring-indigo-500 py-2.5 px-4;
+}
+
+.btn--lg {
+  @apply text-lg py-3 px-6;
+}
+
+.btn--mint {
+  @apply bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:from-emerald-400 hover:to-teal-400 focus:ring-emerald-500 shadow-lg shadow-emerald-500/20 transform hover:-translate-y-0.5;
+}
+
+.btn-spinner {
+  @apply w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Wallet Connect Custom Button
+   ────────────────────────────────────────────────────────── */
+
+.wallet-btn {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors text-sm shadow-sm;
+}
+
+.wallet-btn--connect {
+  @apply bg-slate-800 hover:bg-slate-700 text-white border border-slate-700;
+}
+
+.wallet-btn--wrong {
+  @apply bg-red-500/10 text-red-500 hover:bg-red-500/20 border border-red-500/20;
+}
+
+.wallet-btn--connected {
+  @apply bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700;
+}
+
+.wallet-indicator {
+  @apply w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)];
+}
+
+/* ──────────────────────────────────────────────────────────
+   Quiz Components
+   ────────────────────────────────────────────────────────── */
+
+.quiz-container {
+  @apply bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl;
+}
+
+.quiz-intro {
+  @apply flex flex-col items-center text-center max-w-lg mx-auto py-8;
+}
+
+.quiz-intro__icon {
+  @apply text-6xl mb-6;
+}
+
+.quiz-intro__title {
+  @apply text-3xl font-bold mb-4 text-white;
+}
+
+.quiz-intro__subtitle {
+  @apply text-slate-400 text-lg mb-8 leading-relaxed;
+}
+
+.quiz-intro__details {
+  @apply flex flex-wrap justify-center gap-6 mb-10 w-full;
+}
+
+.quiz-intro__detail {
+  @apply flex items-center gap-2 text-slate-300 bg-slate-800/50 px-4 py-2 rounded-full text-sm border border-slate-700/50;
+}
+
+/* Header & Progress */
+.quiz-header {
+  @apply mb-8;
+}
+
+.quiz-header__info {
+  @apply flex justify-between items-end mb-4;
+}
+
+.quiz-header__counter {
+  @apply text-lg font-semibold text-slate-200;
+}
+
+.quiz-header__total {
+  @apply text-slate-500 text-base font-normal;
+}
+
+.quiz-header__topic {
+  @apply text-sm font-medium text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full;
+}
+
+.quiz-progress {
+  @apply h-2 bg-slate-800 rounded-full overflow-hidden;
+}
+
+.quiz-progress__bar {
+  @apply h-full bg-indigo-500 transition-all duration-500 ease-out;
+}
+
+/* Question */
+.quiz-question {
+  @apply mb-8;
+}
+
+.quiz-question__text {
+  @apply text-2xl font-medium text-white mb-8 leading-snug;
+}
+
+.quiz-options {
+  @apply flex flex-col gap-3;
+}
+
+.quiz-option {
+  @apply relative flex items-center w-full text-left p-4 rounded-xl border transition-all duration-200 text-lg bg-slate-800/50 border-slate-700 hover:border-indigo-500/50 hover:bg-slate-800;
+}
+
+.quiz-option__label {
+  @apply flex items-center justify-center w-8 h-8 rounded-lg bg-slate-700 text-slate-300 font-semibold mr-4 flex-shrink-0 group-hover:bg-indigo-500 group-hover:text-white transition-colors;
+}
+
+.quiz-option__text {
+  @apply text-slate-200 flex-1;
+}
+
+.quiz-option__icon {
+  @apply text-xl flex-shrink-0 ml-4 font-bold;
+}
+
+.quiz-option__icon--wrong {
+  @apply text-red-500;
+}
+
+/* Option States */
+.quiz-option--selected {
+  @apply border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500;
+}
+.quiz-option--selected .quiz-option__label {
+  @apply bg-indigo-500 text-white;
+}
+
+.quiz-option--correct {
+  @apply border-emerald-500 bg-emerald-500/10 text-emerald-500 ring-1 ring-emerald-500;
+}
+.quiz-option--correct .quiz-option__label {
+  @apply bg-emerald-500 text-white;
+}
+.quiz-option--correct .quiz-option__text {
+  @apply text-emerald-100;
+}
+
+.quiz-option--incorrect {
+  @apply border-red-500 bg-red-500/10 text-red-500 ring-1 ring-red-500;
+}
+.quiz-option--incorrect .quiz-option__label {
+  @apply bg-red-500 text-white;
+}
+.quiz-option--incorrect .quiz-option__text {
+  @apply text-red-100;
+}
+
+.quiz-option--dimmed {
+  @apply opacity-50 grayscale;
+}
+
+/* Actions & Feedback */
+.quiz-actions {
+  @apply flex items-center justify-between mt-8 pt-6 border-t border-slate-800;
+}
+
+.quiz-feedback {
+  @apply text-lg font-medium;
+}
+
+.quiz-feedback--correct {
+  @apply text-emerald-400 flex items-center gap-2;
+}
+
+.quiz-feedback--incorrect {
+  @apply text-red-400 flex items-center gap-2;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Results
+   ────────────────────────────────────────────────────────── */
+
+.result-card {
+  @apply flex flex-col items-center text-center py-8;
+}
+
+.result-badge {
+  @apply text-6xl mb-6 transform hover:scale-110 transition-transform cursor-default;
+}
+
+.result-title {
+  @apply text-3xl font-bold mb-4;
+}
+
+.result-title--perfect {
+  @apply text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400;
+}
+
+.result-title--retry {
+  @apply text-white;
+}
+
+.result-subtitle {
+  @apply text-slate-400 text-lg mb-10 max-w-md leading-relaxed;
+}
+
+.result-score-circle {
+  @apply relative w-32 h-32 mb-8;
+}
+
+.result-score-ring {
+  @apply w-full h-full transform -rotate-90;
+}
+
+.result-score-ring__bg {
+  @apply fill-none stroke-slate-800;
+  stroke-width: 8;
+}
+
+.result-score-ring__fill {
+  @apply fill-none transition-all duration-1000 ease-out;
+  stroke-width: 8;
+  stroke-dasharray: 327;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+}
+
+.result-score-ring__fill--perfect {
+  @apply stroke-emerald-500;
+}
+
+.result-score-ring__fill--retry {
+  @apply stroke-indigo-500;
+}
+
+.result-score-text {
+  @apply absolute inset-0 flex items-baseline justify-center mt-10;
+}
+
+.result-score-number {
+  @apply text-4xl font-bold text-white;
+}
+
+.result-score-total {
+  @apply text-lg text-slate-500 font-medium ml-1;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Mint Section
+   ────────────────────────────────────────────────────────── */
+
+.mint-section {
+  @apply mt-4 w-full flex justify-center;
+}
+
+.mint-notice {
+  @apply text-amber-400 bg-amber-400/10 border border-amber-400/20 px-6 py-4 rounded-xl text-center;
+}
+
+.mint-success {
+  @apply flex flex-col items-center bg-emerald-500/10 border border-emerald-500/30 p-8 rounded-2xl w-full max-w-md text-center;
+}
+
+.mint-success__icon {
+  @apply text-4xl mb-4;
+}
+
+.mint-success__title {
+  @apply text-xl font-bold text-emerald-400 mb-2;
+}
+
+.mint-success__text {
+  @apply text-emerald-100/80 mb-6;
+}
+
+.mint-success__link {
+  @apply inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 hover:underline font-medium;
+}
+
+.mint-error {
+  @apply flex flex-col items-center bg-red-500/10 border border-red-500/30 p-6 rounded-2xl w-full max-w-md text-center;
+}
+
+.mint-error__text {
+  @apply text-red-400 font-medium mb-4;
+}
+
+.confetti-canvas {
+  @apply fixed inset-0 pointer-events-none z-50;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Animations
+   ────────────────────────────────────────────────────────── */
+
+.quiz-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.quiz-fade-out {
+  animation: fadeOut 0.2s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-10px); }
+}
